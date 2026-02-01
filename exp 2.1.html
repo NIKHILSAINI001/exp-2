@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Message Input</title>
+    <style>
+        /* 1. Basic Reset and Body Styling */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            /* Matches the dark blue gradient background */
+            background: linear-gradient(135deg, #0f172a, #172554); 
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        /* 2. Container to hold input and counter */
+        .input-container {
+            width: 100%;
+            max-width: 600px; /* Adjusts width like the screenshot */
+            padding: 20px;
+        }
+
+        /* 3. The Text Area Styling */
+        .message-box {
+            width: 100%;
+            height: 200px;
+            background-color: rgba(255, 255, 255, 0.05); /* Semi-transparent background */
+            border: 1px solid rgba(255, 255, 255, 0.15); /* Thin, subtle border */
+            border-radius: 16px; /* Rounded corners */
+            padding: 24px;
+            
+            /* Text Styling */
+            color: #e2e8f0;
+            font-size: 24px; /* Large text size matching screenshot */
+            font-weight: 400;
+            
+            /* Interaction */
+            resize: none; /* Removes the drag handle */
+            outline: none; /* Removes default browser blue glow */
+            transition: border-color 0.3s ease;
+        }
+
+        .message-box::placeholder {
+            color: #94a3b8; /* Muted grey placeholder text */
+        }
+
+        .message-box:focus {
+            border-color: rgba(255, 255, 255, 0.4); /* Brighter border on click */
+        }
+
+        /* 4. The Character Counter */
+        .char-counter {
+            text-align: right;
+            color: #cbd5e1; /* Light grey/white */
+            font-size: 28px; /* Large font size matching screenshot */
+            margin-top: 12px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        .char-counter.limit-reached {
+            color: #ef4444; /* Turns red if they hit the limit */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="input-container">
+        <textarea 
+            class="message-box" 
+            placeholder="Type your message..." 
+            maxlength="150"
+            spellcheck="false"></textarea>
+            
+        <div class="char-counter">0/150</div>
+    </div>
+
+    <script>
+        // Select elements
+        const messageBox = document.querySelector('.message-box');
+        const counter = document.querySelector('.char-counter');
+        const maxChars = 150;
+
+        // Add event listener for typing
+        messageBox.addEventListener('input', () => {
+            const currentLength = messageBox.value.length;
+            
+            // Update the text
+            counter.textContent = `${currentLength}/${maxChars}`;
+
+            // Optional: Visual feedback if limit reached
+            if (currentLength >= maxChars) {
+                counter.classList.add('limit-reached');
+            } else {
+                counter.classList.remove('limit-reached');
+            }
+        });
+    </script>
+
+</body>
+</html>
