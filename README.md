@@ -1,6 +1,5 @@
 # exp-2
 This repo is just for preforming experiment 2
-Learning Outcomes
 
 Understand React state management by using the useState hook to update UI elements in real time.
 
